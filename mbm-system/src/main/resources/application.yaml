@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: mbm-system
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/mbm_system}
+    username: ${SPRING_DATASOURCE_USERNAME:mbm_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:mbm_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+app:
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:3000}
