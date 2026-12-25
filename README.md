@@ -166,15 +166,6 @@ Errors include a `status` code and a readable `detail` message.
     └── lib/                 API client and types
 ```
 
-## Tests
-
-```bash
-cd mbm-system
-./mvnw test
-```
-
-Tests run against an in-memory H2 database.
-
 ## Roadmap
 
 - Authentication and role-based access
