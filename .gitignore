@@ -1,0 +1,79 @@
+# Frontend
+
+# dependencies
+/frontend/node_modules
+/frontend/.pnp
+/frontend/.pnp.*
+/frontend/.yarn/*
+!/frontend/.yarn/patches
+!/frontend/.yarn/plugins
+!/frontend/.yarn/releases
+!/frontend/.yarn/versions
+
+# testing
+/frontend/coverage
+
+# next.js
+/frontend/.next/
+/frontend/out/
+
+# production
+/frontend/build
+
+# misc
+/frontend/.DS_Store
+/frontend/*.pem
+
+# debug
+/frontend/npm-debug.log*
+/frontend/yarn-debug.log*
+/frontend/yarn-error.log*
+/frontend/.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+/frontend/.env*
+!/frontend/.env.example
+
+# vercel
+/frontend/.vercel
+
+# typescript
+/frontend/*.tsbuildinfo
+/frontend/next-env.d.ts
+
+# -----------------------------------------------------------
+# Backend
+
+/mbm-system/HELP.md
+/mbm-system/target/
+/mbm-system/.mvn/wrapper/maven-wrapper.jar
+/mbm-system/!**/src/main/**/target/
+/mbm-system/!**/src/test/**/target/
+
+### STS ###
+/mbm-system/.apt_generated
+/mbm-system/.classpath
+/mbm-system/.factorypath
+/mbm-system/.project
+/mbm-system/.settings
+/mbm-system/.springBeans
+/mbm-system/.sts4-cache
+
+### IntelliJ IDEA ###
+/mbm-system/.idea
+/mbm-system/*.iws
+/mbm-system/*.iml
+/mbm-system/*.ipr
+
+### NetBeans ###
+/mbm-system/nbproject/private/
+/mbm-system/nbbuild/
+/mbm-system/dist/
+/mbm-system/nbdist/
+/mbm-system/.nb-gradle/
+/mbm-system/build/
+/mbm-system/!**/src/main/**/build/
+/mbm-system/!**/src/test/**/build/
+
+### VS Code ###
+/mbm-system/.vscode/

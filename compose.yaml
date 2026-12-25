@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mbm_system
+      POSTGRES_USER: mbm_user
+      POSTGRES_PASSWORD: mbm_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mbm_user -d mbm_system"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./mbm-system
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mbm_system
+      SPRING_DATASOURCE_USERNAME: mbm_user
+      SPRING_DATASOURCE_PASSWORD: mbm_password
+      FRONTEND_ORIGIN: http://localhost:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # NEXT_PUBLIC_ values are baked in at build time, so pass them as build args.
+        NEXT_PUBLIC_API_URL: http://localhost:8080/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
